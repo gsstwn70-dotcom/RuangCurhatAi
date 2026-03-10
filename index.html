@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RuangCurhat</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f5f6ff;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+header{
+background:#6C63FF;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+
+#chatBox{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.message{
+max-width:70%;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+}
+
+.user{
+background:#DCF8C6;
+margin-left:auto;
+}
+
+.ai{
+background:white;
+}
+
+#inputArea{
+display:flex;
+padding:10px;
+background:white;
+}
+
+#input{
+flex:1;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 15px;
+background:#6C63FF;
+color:white;
+border:none;
+margin-left:5px;
+border-radius:8px;
+}
+
+@media (prefers-color-scheme: dark){
+
+body{
+background:#121212;
+color:white;
+}
+
+.ai{
+background:#1e1e1e;
+}
+
+#inputArea{
+background:#1e1e1e;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+💬 RuangCurhat
+</header>
+
+<div id="chatBox">
+
+<div class="message ai">
+Halo, aku AI RuangCurhat 😊  
+Aku di sini untuk mendengarkan cerita kamu.
+</div>
+
+</div>
+
+<div id="inputArea">
+
+<input id="input" placeholder="Tulis curhatanmu...">
+
+<button onclick="send()">Kirim</button>
+
+</div>
+
+<script>
+
+function send(){
+
+let input = document.getElementById("input")
+
+let text = input.value
+
+if(text.trim()=="") return
+
+addMessage(text,"user")
+
+let reply = aiResponse(text)
+
+setTimeout(()=>{
+addMessage(reply,"ai")
+},600)
+
+input.value=""
+
+}
+
+function addMessage(text,type){
+
+let chatBox = document.getElementById("chatBox")
+
+let msg = document.createElement("div")
+
+msg.className="message "+type
+
+msg.innerText=text
+
+chatBox.appendChild(msg)
+
+chatBox.scrollTop = chatBox.scrollHeight
+
+}
+
+function aiResponse(text){
+
+text=text.toLowerCase()
+
+if(text.includes("sedih"))
+return "Aku mengerti kamu sedang sedih. Mau cerita lebih banyak?"
+
+if(text.includes("galau"))
+return "Perasaan galau memang tidak mudah. Aku di sini mendengarkan kamu."
+
+if(text.includes("capek"))
+return "Sepertinya kamu lelah hari ini. Istirahat juga penting."
+
+if(text.includes("senang"))
+return "Wah senang mendengarnya! Ceritakan hal baik yang terjadi 😊"
+
+if(text.includes("marah"))
+return "Aku mengerti kamu sedang marah. Tarik napas dulu ya."
+
+return "Aku mendengarkan kamu. Cerita lagi boleh?"
+
+}
+
+</script>
+
+</body>
+</html>
